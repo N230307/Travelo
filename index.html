@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travelo — Discover India, One Journey at a Time</title>
+  <link rel="icon" type="image/png" href="images/logo.png" />
+
+  <!-- CDN 1: Google Fonts (Poppins) -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <!-- CDN 2: Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cloudflare.com" />
+
+  <!-- CDN 3: AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://cloudflare.com" />
+
+  <!-- External CSS (Main Design) -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Internal CSS Demonstration (Lab Task 2 Requirement) -->
+  <style>
+    .festival-banner {
+      background-color: #fef3c7;
+      color: #92400e;
+      text-align: center;
+      padding: 0.6rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-bottom: 1px solid #fde68a;
+    }
+    body.dark .festival-banner {
+      background-color: #451a03;
+      color: #fde68a;
+      border-bottom-color: #78350f;
+    }
+  </style>
+
+  <!-- External JavaScript (Main Logic with defer) -->
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- Top Offer Strip (Demonstrates Internal CSS + Inline CSS) -->
+  <div class="festival-banner">
+    <i class="fa-solid fa-bus" aria-hidden="true"></i>
+    <!-- Inline CSS Demonstration -->
+    <span style="text-decoration: underline; margin-left: 4px;">Monsoon &amp; Festive Group Offer:</span>
+    Save ₹1,500 on 6-Day Heritage &amp; Northeast Bus Tours!
+  </div>
+
+  <!-- 1. Header & Navigation Bar -->
+  <header>
+    <div class="container navbar">
+      <a href="#home" class="logo">
+        <i class="fa-solid fa-compass" aria-hidden="true"></i> Travelo
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#tours">Tours</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#media-hub">Media &amp; Map</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Background Music Control (Lab Task 2 Add-on) -->
+        <button id="musicButton" type="button" class="btn-outline btn-sm" aria-label="Toggle Background Music">
+          <i class="fa-solid fa-music" aria-hidden="true"></i> Turn Music On
+        </button>
+
+        <!-- Cart Counter -->
+        <button id="cartBadgeBtn" type="button" class="btn-sm">
+          <i class="fa-solid fa-suitcase-rolling" aria-hidden="true"></i>
+          <span id="cartCounter">Cart (0)</span>
+        </button>
+
+        <!-- Dark / Light Theme Toggle -->
+        <button id="themeToggleBtn" type="button" class="btn-outline btn-sm" aria-label="Toggle Dark Mode">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i> Dark
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content" data-aos="fade-right">
+          <span id="heroGreeting" class="badge">Welcome, Explorer!</span>
+          <h1>Discover India, One Journey at a Time</h1>
+          <p class="tagline">
+            Comfortable group bus tours across India. Choose any tour <strong>With Food</strong> or
+            <strong>Without Food</strong> — we take you there and bring you back safely.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#tours" class="btn">
+              <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> View Tours
+            </a>
+            <!-- Prompt Interaction Button (Lab Task 2) -->
+            <button id="planTripPromptBtn" type="button" class="btn btn-outline">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Personalise Trip
+            </button>
+            <!-- Inline JavaScript Demonstration (Lab Task 2 Requirement) -->
+            <button type="button" class="btn btn-amber" onclick="alert('Early Bird Code: TRAVELO15 — Mention this in your enquiry form!')">
+              <i class="fa-solid fa-ticket" aria-hidden="true"></i> Claim Promo
+            </button>
+          </div>
+
+          <p id="personalGreetingOutput" class="status-note" aria-live="polite"></p>
+        </div>
+
+        <div class="hero-media" data-aos="fade-left">
+          <img
+            src="images/hero.jpg"
+            alt="Travelo luxury group tour bus travelling along a scenic Indian mountain highway"
+            onerror="this.src='https://unsplash.com'"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About / Our Story -->
+    <section id="about" class="section-alt">
+      <div class="container" data-aos="fade-up">
+        <h2>About Travelo</h2>
+        <p class="section-intro">
+          Travelo organises group bus tours across India so you can travel without stress. From heritage cities
+          to beaches and mountains, we take care of the journey. You can choose to include food in your ticket
+          or manage meals on your own. Our goal is simple — safe travel, clear pricing, and memorable experiences.
+        </p>
+
+        <div class="about-grid">
+          <div class="card">
+            <h3><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Why Choose Us</h3>
+            <ul class="styled-list">
+              <li>Safe and comfortable AC sleeper &amp; semi-sleeper bus tours</li>
+              <li>Flexible option to include or exclude meals on any route</li>
+              <li>Fixed and transparent pricing with zero hidden charges</li>
+              <li>Convenient city pickup and safe drop-back facility</li>
+              <li>Experienced drivers and dedicated trip coordinators</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-route" aria-hidden="true"></i> How It Works</h3>
+            <ol class="styled-list">
+              <li><strong>Choose your preferred tour package</strong> from our curated Indian circuits.</li>
+              <li><strong>Select With Food or Without Food</strong> (inform your driver in advance for highway restaurant stops).</li>
+              <li><strong>Book your seat</strong> and enjoy a completely hassle-free group journey.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Products / Services (Tours Generated by JS Loop) -->
+    <section id="tours">
+      <div class="container">
+        <div class="section-header" data-aos="fade-up">
+          <h2>Popular Group Bus Tours</h2>
+          <p>Explore our 6 signature Indian tour circuits. Add a package to your cart or filter by duration.</p>
+
+          <!-- Bonus Category Filter Buttons -->
+          <div class="filter-bar" role="group" aria-label="Filter Tours">
+            <button type="button" class="filter-btn active" data-filter="All">All Tours</button>
+            <button type="button" class="filter-btn" data-filter="Short Escape">Short Escapes (3–4 Days)</button>
+            <button type="button" class="filter-btn" data-filter="Classic Circuit">Classic Circuits (5 Days)</button>
+            <button type="button" class="filter-btn" data-filter="Grand Tour">Grand Tours (6–7 Days)</button>
+          </div>
+        </div>
+
+        <p id="cartToastMessage" class="status-note" aria-live="polite"></p>
+
+        <!-- CSS Grid Container populated dynamically by js/script.js -->
+        <div id="toursGrid" class="tours-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Pricing / Plans -->
+    <section id="pricing" class="section-alt">
+      <div class="container" data-aos="fade-up">
+        <h2>Transparent Tour Plans</h2>
+        <p>Compare our ticket tiers before selecting your preferred tour package.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <caption>Travelo Tour Plans</caption>
+            <thead>
+              <tr>
+                <th>Plan</th>
+                <th>Best For</th>
+                <th>What is Included</th>
+                <th>Starting Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Basic Tour</strong></td>
+                <td>Budget travellers</td>
+                <td>Travel + Stay + Guide (Without Food)</td>
+                <td>₹7,499</td>
+              </tr>
+              <tr>
+                <td><strong>Comfort Tour</strong></td>
+                <td>Most popular choice</td>
+                <td>Travel + Stay + Guide + All Meals (With Food)</td>
+                <td>₹9,499</td>
+              </tr>
+              <tr>
+                <td><strong>Premium Tour</strong></td>
+                <td>Longer &amp; richer trips</td>
+                <td>Travel + Stay + Guide + All Meals + Extra Sightseeing Stops</td>
+                <td>₹14,999</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Find Us / Watch Us (Lab Task 2: Audio, Video & 2 Iframes) -->
+    <section id="media-hub">
+      <div class="container">
+        <h2 data-aos="fade-up">Experience the Journey &amp; Find Us</h2>
+        <p data-aos="fade-up">Listen to our road-trip acoustic theme, watch our tour preview, and locate our New Delhi boarding hub.</p>
+
+        <!-- HTML5 Audio & Video Row -->
+        <div class="media-grid" data-aos="fade-up">
+          <div class="card">
+            <h3><i class="fa-solid fa-headphones" aria-hidden="true"></i> Travelo Road-Trip Audio Guide</h3>
+            <p>Play our welcome audio briefing and ambient Indian travel acoustic track.</p>
+            <audio id="backgroundMusic" controls loop>
+              <source src="audio/travel-theme.mp3" type="audio/mpeg" />
+              <source src="audio/travel-theme.ogg" type="audio/ogg" />
+              Your browser does not support the HTML5 audio element.
+            </audio>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-film" aria-hidden="true"></i> On-Board Coach &amp; Route Preview</h3>
+            <p>See what a typical Travelo group bus journey looks like across mountain passes.</p>
+            <video controls poster="images/video-poster.jpg">
+              <source src="videos/travel-reel.mp4" type="video/mp4" />
+              Your browser does not support the HTML5 video tag.
+            </video>
+          </div>
+        </div>
+
+        <!-- Two Iframe Embeds Row (YouTube + OpenStreetMap) -->
+        <div class="media-grid" style="margin-top: 1.5rem;" data-aos="fade-up">
+          <div class="card">
+            <h3><i class="fa-brands fa-youtube" aria-hidden="true"></i> Watch Us: Incredible India Highlights</h3>
+            <div class="iframe-box">
+              <iframe
+                src="https://youtube.com"
+                title="Incredible India Group Bus Tour Promotional Video"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Find Us: New Delhi Head Office</h3>
+            <div class="iframe-box">
+              <iframe
+                src="https://openstreetmap.org"
+                title="Travelo Head Office Location Map in Connaught Place, New Delhi"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact / Order Enquiry -->
+    <section id="contact" class="section-alt">
+      <div class="container contact-grid" data-aos="fade-up">
+        <div>
+          <h2>Book or Enquire About a Tour</h2>
+          <p>Fill out the form below to reserve seats or ask about custom group pickups. We respond within 2 hours.</p>
+
+          <div class="contact-details">
+            <p>
+              <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+              Email us directly: <a href="mailto:hello@travelo.in">hello@travelo.in</a>
+            </p>
+            <p>
+              <i class="fa-solid fa-building" aria-hidden="true"></i>
+              Boarding Hub: Block B, Connaught Place, New Delhi, India
+            </p>
+          </div>
+
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="external-confirm-link">
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i> Instagram
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="external-confirm-link">
+              <i class="fa-brands fa-linkedin" aria-hidden="true"></i> LinkedIn
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="external-confirm-link">
+              <i class="fa-brands fa-github" aria-hidden="true"></i> GitHub
+            </a>
+          </div>
+        </div>
+
+        <form id="enquiryForm" class="card" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required />
+            <small class="error-msg" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <small class="error-msg" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required />
+            <small class="error-msg" id="phoneError"></small>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="tourSelect">Select Tour</label>
+              <select id="tourSelect" name="tourSelect">
+                <option value="Rajasthan Heritage Tour">Rajasthan Heritage Tour (6 Days)</option>
+                <option value="Kerala Backwaters Tour">Kerala Backwaters Tour (5 Days)</option>
+                <option value="Himachal Mountain Escape">Himachal Mountain Escape (4 Days)</option>
+                <option value="Goa Beach Tour">Goa Beach Tour (3 Days)</option>
+                <option value="Golden Triangle Tour">Golden Triangle Tour (5 Days)</option>
+                <option value="Northeast Explorer">Northeast Explorer (7 Days)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="foodPref">Food Preference</label>
+              <select id="foodPref" name="foodPref">
+                <option value="With Food">With Food (All Meals Included)</option>
+                <option value="Without Food">Without Food (Driver Stop Alerts)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message / Special Request *</label>
+            <textarea id="message" name="message" rows="4" placeholder="Tell us your travel dates, group size, or pickup point..."></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn" style="width: 100%;">
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit Tour Enquiry
+          </button>
+          <p id="formSuccessMsg" class="success-msg" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer -->
+  <footer>
+    <div class="container footer-content">
+      <div>
+        <p>&copy; <span id="currentYear"></span> <strong>Travelo</strong>. All rights reserved.</p>
+        <p class="footer-tagline">Discover India, One Journey at a Time.</p>
+      </div>
+      <a href="#home" class="footer-top-link">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- Floating Back to Top Button (Appears after 300px scroll) -->
+  <button id="backToTopBtn" type="button" aria-label="Scroll back to top" title="Back to Top">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Internal JavaScript Demonstration (Lab Task 2 Requirement) -->
+  <script>
+    function showSeasonalTip() {
+      console.log("Internal JS loaded: Travelo Group Bus Tours ready for boarding.");
+    }
+    showSeasonalTip();
+  </script>
+
+  <!-- AOS Library Script -->
+  <script src="https://cloudflare.com"></script>
+  <script>
+    AOS.init({ duration: 700, once: true });
+  </script>
+</body>
+</html>
